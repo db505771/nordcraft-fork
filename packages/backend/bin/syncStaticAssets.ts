@@ -33,6 +33,8 @@ if (fs.existsSync(staticDir)) {
   fs.rmdirSync(staticDir, { recursive: true })
 }
 fs.mkdirSync(staticDir, { recursive: true })
+// Publish the app manifest and icons alongside the existing Worker assets.
+fs.cpSync(resolvePath('../pwa'), resolvePath('../dist/assets'), { recursive: true })
 ;[
   'page.main.esm.js',
   'page.main.esm.js.map',

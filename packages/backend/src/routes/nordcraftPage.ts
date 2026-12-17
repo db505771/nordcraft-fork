@@ -37,6 +37,7 @@ import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import type { HonoEnv } from '../../hono'
 import type { PageLoaderUrls } from '../loaders/types'
 import { evaluateComponentApis, RedirectError } from '../utils/api'
+import { configurePwaHead } from '../pwa'
 
 export const nordcraftPage = async ({
   hono,
@@ -123,25 +124,25 @@ export const nordcraftPage = async ({
     }
   }
 
-  let head = renderHeadItems({
-    headItems: getHeadItems({
-      url,
-      cacheBuster,
-      // This refers to the endpoint we created in fontRouter for our proxied stylesheet
-      cssBasePath: '/.toddle/fonts/stylesheet/css2',
-      // Just to be explicit about where to grab the reset stylesheet from
-      resetStylesheetPath: '/_static/reset.css',
-      // This refers to the generated stylesheet for each page
-      pageStylesheetPath: options.pageStylesheetUrl(page.name),
-      page,
-      files: files,
-      project,
-      context: formulaContext,
-      data,
-      themes,
-      customProperties,
-    }),
+  const headItems = getHeadItems({
+    url,
+    cacheBuster,
+    // This refers to the endpoint we created in fontRouter for our proxied stylesheet
+    cssBasePath: '/.toddle/fonts/stylesheet/css2',
+    // Just to be explicit about where to grab the reset stylesheet from
+    resetStylesheetPath: '/_static/reset.css',
+    // This refers to the generated stylesheet for each page
+    pageStylesheetPath: options.pageStylesheetUrl(page.name),
+    page,
+    files: files,
+    project,
+    context: formulaContext,
+    data,
+    themes,
+    customProperties,
   })
+  configurePwaHead(headItems)
+  let head = renderHeadItems({ headItems })
   const charset = getCharset({
     pageInfo: page.route?.info,
     formulaContext,
