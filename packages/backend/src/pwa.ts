@@ -11,4 +11,13 @@ export const configurePwaHead = (headItems: ReturnType<typeof getHeadItems>) => 
   headItems.set('meta:application-name', '<meta name="application-name" content="The Fatty Family" />')
   headItems.set('meta:apple-mobile-web-app-title', '<meta name="apple-mobile-web-app-title" content="The Fatty Family" />')
   headItems.set('meta:apple-mobile-web-app-capable', '<meta name="apple-mobile-web-app-capable" content="yes" />')
+  // Apply the app shell styling independently of the exported page layout.
+  for (const [key, value] of headItems) {
+    if (typeof value === 'string' && /<meta\b[^>]*\bname=["']viewport["']/i.test(value)) {
+      headItems.delete(key)
+    }
+  }
+  headItems.set('meta:viewport', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />')
+  headItems.set('meta:theme-color', '<meta name="theme-color" content="#000000" />')
+  headItems.set('style:app-shell', '<style>html,body{background:#000000!important;min-height:100%;touch-action:pan-x pan-y;}body{margin:0;}</style>')
 }
