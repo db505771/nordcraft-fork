@@ -107,7 +107,8 @@ export const splitRoutes = ({
         defaultTheme: files.config?.theme ?? defaultTheme,
       }
 
-      const styles = createStylesheet(component, components, themes, {
+      // Generate CSS from the same normalized nodes used by SSR and hydration.
+      const styles = createStylesheet(removeTestData(component), components.map(removeTestData), themes, {
         // The reset stylesheet is loaded separately
         includeResetStyle: false,
         // Font faces are created from a stylesheet referenced in the head
