@@ -108,7 +108,7 @@ export const nordcraftPage = async ({
       files: files,
       includedComponents,
       evaluateComponentApis,
-      projectId: project.project.short_id,
+      projectId: 'my_project',
     })
     endTime(hono, 'renderPageBody')
     apiCache = pageBody.apiCache
