@@ -11,6 +11,7 @@ import esbuild from 'esbuild'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { normalizeNordcraftImageUrl } from './normalizeNordcraftImageUrl'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -52,7 +53,7 @@ fs.writeFileSync(resolvePath('../dist/assets/_static/reset.css'), resetCss.code)
 
 // Read the project.json file and split it into routes and files
 const projectFile = fs.readFileSync(resolvePath('../__project__/project.json'))
-const json = JSON.parse(projectFile.toString()) as {
+const json = JSON.parse(projectFile.toString(), normalizeNordcraftImageUrl) as {
   files: ProjectFiles
   project: ToddleProject
 }
